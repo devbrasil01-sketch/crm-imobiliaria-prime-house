@@ -30,7 +30,7 @@ export function LoginForm() {
     if (error) {
       toast.error('Email ou senha incorretos.')
     } else {
-      toast.success('Bem-vindo de volta!')
+      toast.success('Bem-vindo de volta à Prime House!')
       router.push('/dashboard')
       router.refresh()
     }
@@ -68,17 +68,17 @@ export function LoginForm() {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-amber-400 transition-colors cursor-pointer"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      <Button type="submit" className="w-full" disabled={loading}>
+      <Button type="submit" variant="gold" className="w-full h-10 mt-2" disabled={loading}>
         {loading ? (
           <span className="flex items-center gap-2">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
             Entrando...
           </span>
         ) : (
@@ -89,11 +89,11 @@ export function LoginForm() {
         )}
       </Button>
 
-      <p className="text-center text-sm text-slate-500">
+      <p className="text-center text-xs text-slate-400 pt-2">
         Não tem conta?{' '}
         <Link
           href="/cadastro"
-          className="text-blue-600 font-medium hover:text-blue-700 hover:underline transition-colors"
+          className="text-amber-400 font-semibold hover:text-amber-300 hover:underline transition-colors"
         >
           Criar conta
         </Link>

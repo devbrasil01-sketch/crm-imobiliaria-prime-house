@@ -29,16 +29,16 @@ function Dialog({ open, onClose, children, className }: DialogProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm animate-in fade-in-0"
+        className="absolute inset-0 bg-black/80 backdrop-blur-md animate-in fade-in-0"
         onClick={onClose}
       />
       {/* Panel */}
       <div
         className={cn(
-          'relative z-10 w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 animate-in zoom-in-95 fade-in-0 duration-200',
+          'relative z-10 w-full max-w-md bg-slate-950/90 rounded-2xl shadow-2xl border border-amber-500/20 backdrop-blur-2xl animate-in zoom-in-95 fade-in-0 duration-200 text-slate-100 overflow-hidden',
           className
         )}
         role="dialog"
@@ -52,7 +52,7 @@ function Dialog({ open, onClose, children, className }: DialogProps) {
 
 function DialogHeader({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-between px-6 py-4 border-b border-slate-100', className)}>
+    <div className={cn('flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/40', className)}>
       {children}
     </div>
   )
@@ -60,19 +60,19 @@ function DialogHeader({ children, className }: { children: React.ReactNode; clas
 
 function DialogTitle({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={cn('text-lg font-semibold text-slate-900', className)}>{children}</h2>
+    <h2 className={cn('text-lg font-bold text-slate-100 tracking-tight', className)}>{children}</h2>
   )
 }
 
 function DialogBody({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('px-6 py-4 space-y-4', className)}>{children}</div>
+    <div className={cn('px-6 py-5 space-y-4 max-h-[80vh] overflow-y-auto column-scroll', className)}>{children}</div>
   )
 }
 
 function DialogFooter({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('px-6 py-4 border-t border-slate-100 flex justify-end gap-2', className)}>
+    <div className={cn('px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex justify-end gap-2', className)}>
       {children}
     </div>
   )
@@ -82,7 +82,7 @@ function DialogCloseButton({ onClose }: { onClose: () => void }) {
   return (
     <button
       onClick={onClose}
-      className="rounded-md p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+      className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
       aria-label="Fechar"
     >
       <X className="h-4 w-4" />

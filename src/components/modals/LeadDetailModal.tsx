@@ -128,10 +128,10 @@ export function LeadDetailModal({
   return (
     <Dialog open={open} onClose={handleClose} className="max-w-lg">
       <DialogHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <DialogTitle>{editing ? 'Editar Lead' : 'Detalhes do Lead'}</DialogTitle>
           {!editing && (
-            <Badge variant={lead.fonte === 'campanha_ativa' ? 'default' : 'orange'} className="text-[10px]">
+            <Badge variant={lead.fonte === 'campanha_ativa' ? 'gold' : 'orange'} className="text-[10px]">
               {FONTE_LABELS[lead.fonte]}
             </Badge>
           )}
@@ -142,7 +142,7 @@ export function LeadDetailModal({
       <DialogBody>
         {editing ? (
           /* Edit mode */
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div className="space-y-1.5">
               <Label htmlFor="edit-nome">Nome</Label>
               <Input id="edit-nome" value={nome} onChange={(e) => setNome(e.target.value)} />
@@ -168,70 +168,74 @@ export function LeadDetailModal({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="edit-observacoes">Observações</Label>
+              <Label htmlFor="edit-observacoes">Observações / Histórico de Atendimento</Label>
               <textarea
                 id="edit-observacoes"
                 value={observacoes}
                 onChange={(e) => setObservacoes(e.target.value)}
-                placeholder="Resumo do atendimento, próximos passos, observações..."
+                placeholder="Resumo do atendimento, preferências do cliente, próximos passos..."
                 rows={4}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all"
+                className="w-full rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/80 resize-none transition-all"
               />
             </div>
           </div>
         ) : (
           /* View mode */
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <div>
-              <p className="mb-0.5 text-xs font-medium uppercase tracking-wide text-slate-400">Nome</p>
-              <p className="text-base font-semibold text-slate-900">{lead.nome}</p>
+              <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">Cliente</p>
+              <p className="text-lg font-bold text-slate-100">{lead.nome}</p>
             </div>
-            <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2.5">
-              <Phone className="h-4 w-4 text-slate-400" />
+            <div className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <Phone className="h-4 w-4" />
+              </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wide text-slate-400">Telefone</p>
-                <p className="text-sm font-medium text-slate-700">{lead.telefone}</p>
+                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Telefone / WhatsApp</p>
+                <p className="text-sm font-semibold text-slate-200">{lead.telefone}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2.5">
-              <Building className="h-4 w-4 text-slate-400" />
+            <div className="flex items-center gap-3 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <Building className="h-4 w-4" />
+              </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wide text-slate-400">Empreendimento</p>
-                <p className="text-sm font-medium text-slate-700">{lead.empreendimento}</p>
+                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Empreendimento de Interesse</p>
+                <p className="text-sm font-semibold text-slate-200">{lead.empreendimento}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex-1 rounded-lg bg-slate-50 px-3 py-2.5">
-                <p className="text-[10px] uppercase tracking-wide text-slate-400">Etapa</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-700">{ETAPA_LABELS[lead.etapa]}</p>
+              <div className="flex-1 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
+                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Etapa Atual</p>
+                <p className="mt-0.5 text-sm font-semibold text-amber-300">{ETAPA_LABELS[lead.etapa]}</p>
               </div>
-              <div className="flex-1 rounded-lg bg-slate-50 px-3 py-2.5">
-                <p className="text-[10px] uppercase tracking-wide text-slate-400">Fonte</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-700">{FONTE_LABELS[lead.fonte]}</p>
+              <div className="flex-1 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
+                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Origem / Fonte</p>
+                <p className="mt-0.5 text-sm font-semibold text-slate-200">{FONTE_LABELS[lead.fonte]}</p>
               </div>
             </div>
 
             {/* Observações */}
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
-              <div className="flex items-center gap-1.5 mb-1.5">
-                <FileText className="h-3.5 w-3.5 text-slate-400" />
-                <p className="text-[10px] uppercase tracking-wide text-slate-400">Observações</p>
+            <div className="rounded-xl border border-amber-500/20 bg-slate-900/80 p-3.5 shadow-inner">
+              <div className="flex items-center gap-1.5 mb-2">
+                <FileText className="h-4 w-4 text-amber-400" />
+                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Observações & Histórico</p>
               </div>
               {lead.observacoes ? (
-                <p className="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">{lead.observacoes}</p>
+                <p className="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">{lead.observacoes}</p>
               ) : (
-                <p className="text-sm text-slate-400 italic">Nenhuma observação registrada.</p>
+                <p className="text-xs text-slate-500 italic">Nenhuma observação registrada para este lead.</p>
               )}
             </div>
 
-            <div className="flex gap-2 text-xs text-slate-400">
+            <div className="flex gap-3 text-[11px] text-slate-500 pt-1">
               <div className="flex items-center gap-1">
-                <Calendar className="h-3 w-3" />
+                <Calendar className="h-3 w-3 text-slate-400" />
                 <span>Criado: {formatDate(lead.created_at)}</span>
               </div>
               <span>·</span>
               <div className="flex items-center gap-1">
-                <Clock className="h-3 w-3" />
+                <Clock className="h-3 w-3 text-slate-400" />
                 <span>Atualizado: {formatDate(lead.updated_at)}</span>
               </div>
             </div>
@@ -240,9 +244,9 @@ export function LeadDetailModal({
 
         {/* Delete confirmation */}
         {deleteConfirm && !editing && (
-          <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
-            <p className="text-sm text-red-700 font-medium">
-              ⚠️ Tem certeza que deseja excluir este lead? Esta ação não pode ser desfeita.
+          <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-950/50 p-3.5">
+            <p className="text-xs text-rose-300 font-medium leading-relaxed">
+              ⚠️ Tem certeza que deseja excluir este lead? Esta ação não poderá ser desfeita.
             </p>
           </div>
         )}
@@ -284,10 +288,10 @@ export function LeadDetailModal({
             </Button>
           )}
           {editing && (
-            <Button size="sm" onClick={handleSave} disabled={loading} id="btn-salvar-edicao">
+            <Button variant="gold" size="sm" onClick={handleSave} disabled={loading} id="btn-salvar-edicao">
               {loading ? (
                 <span className="flex items-center gap-1.5">
-                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
                   Salvando...
                 </span>
               ) : (

@@ -26,18 +26,18 @@ function Select({ value, onValueChange, options, placeholder, className, disable
         onChange={(e) => onValueChange(e.target.value)}
         disabled={disabled}
         className={cn(
-          'flex h-9 w-full appearance-none rounded-lg border border-slate-300 bg-white px-3 py-1 pr-8 text-sm text-slate-900 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50',
-          !value && 'text-slate-400',
+          'flex h-9 w-full appearance-none rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-1 pr-8 text-sm text-slate-100 shadow-inner transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40 focus-visible:border-amber-500/80 disabled:cursor-not-allowed disabled:opacity-50',
+          !value && 'text-slate-500',
           className
         )}
       >
         {placeholder && (
-          <option value="" disabled>
+          <option value="" disabled className="bg-slate-900 text-slate-400">
             {placeholder}
           </option>
         )}
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <option key={option.value} value={option.value} className="bg-slate-900 text-slate-100">
             {option.label}
           </option>
         ))}

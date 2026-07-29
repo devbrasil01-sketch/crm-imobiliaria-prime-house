@@ -85,18 +85,21 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
   }
 
   return (
-    <Dialog open={open} onClose={handleClose}>
+    <Dialog open={open} onClose={handleClose} className="max-w-lg">
       <DialogHeader>
-        <DialogTitle>Novo Lead</DialogTitle>
+        <DialogTitle className="flex items-center gap-2 text-slate-100">
+          <span className="h-2 w-2 rounded-full bg-amber-400" />
+          Novo Lead
+        </DialogTitle>
         <DialogCloseButton onClose={handleClose} />
       </DialogHeader>
       <form onSubmit={handleSubmit}>
-        <DialogBody>
+        <DialogBody className="space-y-3.5">
           <div className="space-y-1.5">
-            <Label htmlFor="lead-nome">Nome *</Label>
+            <Label htmlFor="lead-nome">Nome do Cliente *</Label>
             <Input
               id="lead-nome"
-              placeholder="Nome do lead"
+              placeholder="Ex: Carlos Alberto"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
               required
@@ -104,10 +107,10 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lead-telefone">Telefone *</Label>
+            <Label htmlFor="lead-telefone">Telefone / WhatsApp *</Label>
             <Input
               id="lead-telefone"
-              placeholder="(11) 99999-9999"
+              placeholder="(19) 99999-9999"
               value={telefone}
               onChange={(e) => setTelefone(e.target.value)}
               required
@@ -117,14 +120,14 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
             <Label htmlFor="lead-empreendimento">Empreendimento *</Label>
             <Input
               id="lead-empreendimento"
-              placeholder="Nome do empreendimento"
+              placeholder="Ex: Prime Residence, Uni, etc."
               value={empreendimento}
               onChange={(e) => setEmpreendimento(e.target.value)}
               required
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lead-fonte">Fonte *</Label>
+            <Label htmlFor="lead-fonte">Fonte / Origem *</Label>
             <Select
               value={fonte}
               onValueChange={(v) => setFonte(v as FonteLead)}
@@ -133,14 +136,14 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lead-observacoes">Observações</Label>
+            <Label htmlFor="lead-observacoes">Observações Iniciais</Label>
             <textarea
               id="lead-observacoes"
               value={observacoes}
               onChange={(e) => setObservacoes(e.target.value)}
-              placeholder="Resumo do atendimento, próximos passos, observações..."
+              placeholder="Resumo do primeiro atendimento, preferências do imóvel, etc."
               rows={3}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all"
+              className="w-full rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/80 resize-none transition-all"
             />
           </div>
         </DialogBody>
@@ -148,10 +151,10 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
           <Button type="button" variant="outline" onClick={handleClose} disabled={loading}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={loading} id="btn-salvar-lead">
+          <Button type="submit" variant="gold" disabled={loading} id="btn-salvar-lead">
             {loading ? (
               <span className="flex items-center gap-2">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
                 Salvando...
               </span>
             ) : (

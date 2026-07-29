@@ -3,21 +3,23 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none',
   {
     variants: {
       variant: {
         default:
-          'bg-blue-600 text-white shadow hover:bg-blue-700 active:scale-95',
+          'btn-gold shadow-lg shadow-amber-500/20 active:scale-95',
+        gold:
+          'btn-gold shadow-lg shadow-amber-500/20 active:scale-95',
         destructive:
-          'bg-red-600 text-white shadow hover:bg-red-700 active:scale-95',
+          'bg-rose-600 text-white shadow hover:bg-rose-700 active:scale-95',
         outline:
-          'border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900',
+          'border border-slate-700 bg-slate-900/80 text-slate-200 shadow-sm hover:bg-slate-800 hover:text-white hover:border-slate-600',
         secondary:
-          'bg-slate-100 text-slate-900 shadow-sm hover:bg-slate-200',
+          'bg-slate-800 text-slate-100 shadow-sm hover:bg-slate-700',
         ghost:
-          'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
-        link: 'text-blue-600 underline-offset-4 hover:underline',
+          'text-slate-300 hover:bg-slate-800/80 hover:text-white',
+        link: 'text-amber-400 underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2',

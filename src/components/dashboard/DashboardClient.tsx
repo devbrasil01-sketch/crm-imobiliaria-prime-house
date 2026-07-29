@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import type { Lead, Profile } from '@/lib/types'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
@@ -26,7 +25,13 @@ export function DashboardClient({ profile, initialLeads, corretores }: Dashboard
   const isReadonly = viewingCorretor !== null
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#07090E] text-slate-100 relative">
+      {/* Background ambient lighting */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <div className="absolute -top-40 left-1/3 h-[400px] w-[600px] rounded-full bg-amber-500/5 blur-[140px]" />
+        <div className="absolute bottom-0 right-10 h-[300px] w-[500px] rounded-full bg-yellow-600/5 blur-[120px]" />
+      </div>
+
       <Header
         profile={profile}
         onNovoLead={() => setNovoLeadOpen(true)}
@@ -34,7 +39,7 @@ export function DashboardClient({ profile, initialLeads, corretores }: Dashboard
         onVoltar={() => setViewingCorretor(null)}
       />
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative z-10">
         {/* Sidebar — only for gerente */}
         {profile.role === 'gerente' && (
           <Sidebar
@@ -45,7 +50,7 @@ export function DashboardClient({ profile, initialLeads, corretores }: Dashboard
         )}
 
         {/* Main content */}
-        <main className="flex-1 overflow-hidden">
+        <main className="flex-1 overflow-hidden bg-slate-950/40">
           <KanbanBoard
             leads={displayLeads}
             profile={profile}

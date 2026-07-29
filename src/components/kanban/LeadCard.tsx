@@ -36,11 +36,11 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
       ref={setNodeRef}
       style={style}
       className={cn(
-        'group relative flex flex-col gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm transition-all duration-150 cursor-pointer select-none',
-        'hover:shadow-md hover:-translate-y-0.5 hover:border-slate-300',
-        isBeingDragged && 'opacity-40 rotate-1 shadow-lg',
-        isOverlay && 'shadow-xl rotate-2 opacity-95 ring-2 ring-blue-400',
-        isReadonly && 'cursor-default hover:translate-y-0'
+        'group relative flex flex-col gap-2 rounded-xl border border-slate-800/90 bg-slate-900/80 p-3.5 shadow-md backdrop-blur-md transition-all duration-200 cursor-pointer select-none',
+        'hover:shadow-lg hover:border-amber-500/40 hover:bg-slate-900 hover:-translate-y-0.5',
+        isBeingDragged && 'opacity-40 rotate-1 shadow-2xl border-amber-500/50',
+        isOverlay && 'shadow-2xl rotate-2 opacity-95 ring-2 ring-amber-400 bg-slate-900 border-amber-400',
+        isReadonly && 'cursor-default hover:translate-y-0 hover:border-slate-800'
       )}
       onClick={() => !isBeingDragged && onCardClick(lead)}
     >
@@ -49,7 +49,7 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
         <div
           {...attributes}
           {...listeners}
-          className="absolute right-2 top-2 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity active:cursor-grabbing text-slate-300 hover:text-slate-500"
+          className="absolute right-2.5 top-2.5 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity active:cursor-grabbing text-slate-500 hover:text-amber-400 p-0.5 rounded"
           onClick={(e) => e.stopPropagation()}
           aria-label="Arrastar lead"
         >
@@ -58,33 +58,34 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
       )}
 
       {/* Lead name */}
-      <p className="pr-5 text-sm font-semibold text-slate-800 leading-tight">
+      <p className="pr-5 text-sm font-bold text-slate-100 leading-snug tracking-tight">
         {lead.nome}
       </p>
 
       {/* Phone */}
-      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-        <Phone className="h-3 w-3 shrink-0" />
-        <span>{lead.telefone}</span>
+      <div className="flex items-center gap-1.5 text-xs text-slate-400">
+        <Phone className="h-3 w-3 shrink-0 text-amber-400/80" />
+        <span className="font-medium">{lead.telefone}</span>
       </div>
 
       {/* Empreendimento */}
-      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-        <Building className="h-3 w-3 shrink-0" />
-        <span className="truncate">{lead.empreendimento}</span>
+      <div className="flex items-center gap-1.5 text-xs text-slate-400">
+        <Building className="h-3 w-3 shrink-0 text-amber-400/80" />
+        <span className="truncate font-medium text-slate-300">{lead.empreendimento}</span>
       </div>
 
       {/* Footer: fonte badge + nota indicator */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 mt-0.5">
         <Badge
-          variant={lead.fonte === 'campanha_ativa' ? 'default' : 'orange'}
+          variant={lead.fonte === 'campanha_ativa' ? 'gold' : 'orange'}
           className="text-[10px] px-2 py-0.5"
         >
           {FONTE_LABELS[lead.fonte]}
         </Badge>
         {lead.observacoes && (
-          <span title={lead.observacoes} className="flex items-center gap-0.5 text-[10px] text-slate-400">
+          <span title={lead.observacoes} className="flex items-center gap-1 text-[10px] text-amber-400/90 font-medium bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
             <FileText className="h-3 w-3" />
+            <span>Nota</span>
           </span>
         )}
       </div>

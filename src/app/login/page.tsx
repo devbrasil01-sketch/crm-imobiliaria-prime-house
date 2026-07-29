@@ -1,35 +1,50 @@
 export const dynamic = 'force-dynamic'
 
 import { LoginForm } from '@/components/auth/LoginForm'
-import { Building2 } from 'lucide-react'
+import Image from 'next/image'
 
 export const metadata = {
-  title: 'Login — CRM Imobiliária',
-  description: 'Acesse sua conta para gerenciar seus leads.',
+  title: 'Login — Prime House Assessoria Imobiliária',
+  description: 'Acesse o CRM de Gestão de Leads da Prime House.',
 }
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center p-4">
-      {/* Decorative orbs */}
+    <main className="min-h-screen bg-[#07090E] flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Radial Gold & Obsidian Orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-amber-500/10 blur-[120px]" />
+        <div className="absolute -bottom-32 -right-32 h-[400px] w-[400px] rounded-full bg-yellow-600/5 blur-[100px]" />
       </div>
 
-      <div className="relative w-full max-w-sm">
-        {/* Logo card */}
-        <div className="mb-8 text-center">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/30 mb-4">
-            <Building2 className="h-8 w-8 text-white" />
+      <div className="relative w-full max-w-md">
+        {/* Logo Header */}
+        <div className="mb-8 text-center flex flex-col items-center">
+          <div className="relative mb-4 group">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-amber-500/30 to-yellow-600/20 blur-md opacity-70 group-hover:opacity-100 transition duration-300" />
+            <div className="relative flex h-24 w-auto items-center justify-center rounded-2xl bg-slate-950/80 p-4 border border-amber-500/30 shadow-2xl backdrop-blur-xl">
+              <Image
+                src="/logo.png"
+                alt="Prime House Assessoria Imobiliária"
+                width={180}
+                height={70}
+                className="h-16 w-auto object-contain brightness-110 drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
+                priority
+              />
+            </div>
           </div>
-          <h1 className="text-2xl font-bold text-white">CRM Imobiliária</h1>
-          <p className="mt-1 text-sm text-slate-400">Gestão de Leads Inteligente</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300 border border-amber-500/30 tracking-wide uppercase">
+            CRECI: 53.507-J
+          </span>
+          <p className="mt-2 text-xs text-slate-400 font-medium">Gestão Inteligente de Leads Imobiliários</p>
         </div>
 
-        {/* Form card */}
-        <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 shadow-2xl">
-          <h2 className="mb-6 text-lg font-semibold text-white">Entrar na sua conta</h2>
+        {/* Glassmorphic Form Card */}
+        <div className="rounded-2xl border border-amber-500/20 bg-slate-900/60 backdrop-blur-2xl p-8 shadow-2xl shadow-black/80">
+          <h2 className="mb-6 text-lg font-bold text-slate-100 tracking-tight flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+            Entrar na sua conta
+          </h2>
           <LoginForm />
         </div>
       </div>
