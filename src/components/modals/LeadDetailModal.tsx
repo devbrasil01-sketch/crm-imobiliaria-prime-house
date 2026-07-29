@@ -16,7 +16,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Pencil, Trash2, Save, X, Phone, Building, Calendar, Clock } from 'lucide-react'
+import { Pencil, Trash2, Save, X, Phone, Building, Calendar, Clock, FileText } from 'lucide-react'
 import type { Lead, FonteLead } from '@/lib/types'
 import { FONTE_LABELS, ETAPA_LABELS } from '@/lib/constants'
 
@@ -49,6 +49,7 @@ export function LeadDetailModal({
   const [telefone, setTelefone] = useState(lead.telefone)
   const [empreendimento, setEmpreendimento] = useState(lead.empreendimento)
   const [fonte, setFonte] = useState<FonteLead>(lead.fonte)
+  const [observacoes, setObservacoes] = useState(lead.observacoes ?? '')
   const [loading, setLoading] = useState(false)
   const [deleteConfirm, setDeleteConfirm] = useState(false)
 
@@ -57,6 +58,7 @@ export function LeadDetailModal({
     setTelefone(lead.telefone)
     setEmpreendimento(lead.empreendimento)
     setFonte(lead.fonte)
+    setObservacoes(lead.observacoes ?? '')
     setEditing(false)
     setDeleteConfirm(false)
   }
@@ -77,6 +79,7 @@ export function LeadDetailModal({
       telefone: telefone.trim(),
       empreendimento: empreendimento.trim(),
       fonte,
+      observacoes: observacoes.trim() || null,
       updated_at: new Date().toISOString(),
     }
     const { data, error } = await supabase
@@ -164,6 +167,17 @@ export function LeadDetailModal({
                 options={FONTE_OPTIONS}
               />
             </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-observacoes">Observações</Label>
+              <textarea
+                id="edit-observacoes"
+                value={observacoes}
+                onChange={(e) => setObservacoes(e.target.value)}
+                placeholder="Resumo do atendimento, próximos passos, observações..."
+                rows={4}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all"
+              />
+            </div>
           </div>
         ) : (
           /* View mode */
@@ -196,6 +210,20 @@ export function LeadDetailModal({
                 <p className="mt-0.5 text-sm font-medium text-slate-700">{FONTE_LABELS[lead.fonte]}</p>
               </div>
             </div>
+
+            {/* Observações */}
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <FileText className="h-3.5 w-3.5 text-slate-400" />
+                <p className="text-[10px] uppercase tracking-wide text-slate-400">Observações</p>
+              </div>
+              {lead.observacoes ? (
+                <p className="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">{lead.observacoes}</p>
+              ) : (
+                <p className="text-sm text-slate-400 italic">Nenhuma observação registrada.</p>
+              )}
+            </div>
+
             <div className="flex gap-2 text-xs text-slate-400">
               <div className="flex items-center gap-1">
                 <Calendar className="h-3 w-3" />

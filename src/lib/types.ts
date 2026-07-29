@@ -25,6 +25,7 @@ export interface Lead {
   fonte: FonteLead
   etapa: EtapaLead
   corretor_id: string
+  observacoes: string | null
   created_at: string
   updated_at: string
 }

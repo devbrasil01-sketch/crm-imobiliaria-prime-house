@@ -4,7 +4,7 @@ import { useDraggable } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
-import { Phone, Building, GripVertical } from 'lucide-react'
+import { Phone, Building, GripVertical, FileText } from 'lucide-react'
 import type { Lead } from '@/lib/types'
 import { FONTE_LABELS } from '@/lib/constants'
 
@@ -74,7 +74,7 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
         <span className="truncate">{lead.empreendimento}</span>
       </div>
 
-      {/* Fonte badge */}
+      {/* Footer: fonte badge + nota indicator */}
       <div className="flex items-center justify-between">
         <Badge
           variant={lead.fonte === 'campanha_ativa' ? 'default' : 'orange'}
@@ -82,6 +82,11 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
         >
           {FONTE_LABELS[lead.fonte]}
         </Badge>
+        {lead.observacoes && (
+          <span title={lead.observacoes} className="flex items-center gap-0.5 text-[10px] text-slate-400">
+            <FileText className="h-3 w-3" />
+          </span>
+        )}
       </div>
     </div>
   )

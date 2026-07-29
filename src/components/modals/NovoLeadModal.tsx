@@ -37,6 +37,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
   const [telefone, setTelefone] = useState('')
   const [empreendimento, setEmpreendimento] = useState('')
   const [fonte, setFonte] = useState<FonteLead>('campanha_ativa')
+  const [observacoes, setObservacoes] = useState('')
   const [loading, setLoading] = useState(false)
 
   function resetForm() {
@@ -44,6 +45,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
     setTelefone('')
     setEmpreendimento('')
     setFonte('campanha_ativa')
+    setObservacoes('')
   }
 
   function handleClose() {
@@ -67,6 +69,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
         fonte,
         etapa: 'novo_lead',
         corretor_id: profile.id,
+        observacoes: observacoes.trim() || null,
       })
       .select()
       .single()
@@ -127,6 +130,17 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
               onValueChange={(v) => setFonte(v as FonteLead)}
               options={FONTE_OPTIONS}
               placeholder="Selecione a fonte"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-observacoes">Observações</Label>
+            <textarea
+              id="lead-observacoes"
+              value={observacoes}
+              onChange={(e) => setObservacoes(e.target.value)}
+              placeholder="Resumo do atendimento, próximos passos, observações..."
+              rows={3}
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all"
             />
           </div>
         </DialogBody>
