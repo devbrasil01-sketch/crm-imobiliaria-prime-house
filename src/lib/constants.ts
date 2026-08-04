@@ -64,3 +64,51 @@ export const FONTE_LABELS: Record<string, string> = {
   campanha_ativa: 'Campanha Ativa',
   repescagem: 'Repescagem',
 }
+
+// ─── Opções da planilha CRM_Dinamico_Corretores.xlsx ────────────────────────
+
+export const ETAPA_PLANILHA_OPTIONS = [
+  { value: 'lead_recebido',            label: 'Lead Recebido' },
+  { value: 'primeiro_contato',         label: 'Primeiro Contato' },
+  { value: 'qualificacao',             label: 'Qualificação' },
+  { value: 'simulacao_enviada',        label: 'Simulação Enviada' },
+  { value: 'documentacao_solicitada',  label: 'Documentação Solicitada' },
+  { value: 'analise_credito',          label: 'Análise de Crédito' },
+  { value: 'credito_aprovado',         label: 'Crédito Aprovado' },
+  { value: 'visita_agendada',          label: 'Visita Agendada' },
+  { value: 'visita_realizada',         label: 'Visita Realizada' },
+  { value: 'reserva',                  label: 'Reserva' },
+  { value: 'proposta',                 label: 'Proposta' },
+  { value: 'assinatura',               label: 'Assinatura' },
+  { value: 'pos_venda',                label: 'Pós-venda' },
+  { value: 'fechado',                  label: 'Fechado' },
+  { value: 'perdido',                  label: 'Perdido' },
+]
+
+// Próxima Etapa usa as mesmas opções de Etapa
+export const PROXIMA_ETAPA_OPTIONS = ETAPA_PLANILHA_OPTIONS
+
+export const STATUS_LEAD_OPTIONS = [
+  { value: 'ativo',              label: 'Ativo' },
+  { value: 'aguardando_cliente', label: 'Aguardando Cliente' },
+  { value: 'em_analise',         label: 'Em Análise' },
+  { value: 'fechado',            label: 'Fechado' },
+  { value: 'perdido',            label: 'Perdido' },
+]
+
+export const ETAPA_PLANILHA_LABELS: Record<string, string> = Object.fromEntries(
+  ETAPA_PLANILHA_OPTIONS.map((o) => [o.value, o.label])
+)
+
+export const STATUS_LEAD_LABELS: Record<string, string> = Object.fromEntries(
+  STATUS_LEAD_OPTIONS.map((o) => [o.value, o.label])
+)
+
+export const STATUS_LEAD_COLORS: Record<string, string> = {
+  ativo:              'text-emerald-300',
+  aguardando_cliente: 'text-amber-300',
+  em_analise:         'text-sky-300',
+  fechado:            'text-slate-400',
+  perdido:            'text-rose-400',
+}
+

@@ -16,9 +16,31 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { Badge } from '@/components/ui/badge'
-import { Pencil, Trash2, Save, X, Phone, Building, Calendar, Clock, FileText } from 'lucide-react'
-import type { Lead, FonteLead } from '@/lib/types'
-import { FONTE_LABELS, ETAPA_LABELS } from '@/lib/constants'
+import {
+  Pencil,
+  Trash2,
+  Save,
+  X,
+  Phone,
+  Building,
+  Calendar,
+  Clock,
+  FileText,
+  ListChecks,
+  ArrowRight,
+  CircleDot,
+} from 'lucide-react'
+import type { Lead, FonteLead, EtapaPlanilha, StatusLead } from '@/lib/types'
+import {
+  FONTE_LABELS,
+  ETAPA_LABELS,
+  ETAPA_PLANILHA_OPTIONS,
+  ETAPA_PLANILHA_LABELS,
+  PROXIMA_ETAPA_OPTIONS,
+  STATUS_LEAD_OPTIONS,
+  STATUS_LEAD_LABELS,
+  STATUS_LEAD_COLORS,
+} from '@/lib/constants'
 
 const FONTE_OPTIONS = [
   { value: 'campanha_ativa', label: 'Campanha Ativa' },
@@ -50,6 +72,9 @@ export function LeadDetailModal({
   const [empreendimento, setEmpreendimento] = useState(lead.empreendimento)
   const [fonte, setFonte] = useState<FonteLead>(lead.fonte)
   const [observacoes, setObservacoes] = useState(lead.observacoes ?? '')
+  const [etapaPlanilha, setEtapaPlanilha] = useState<EtapaPlanilha | ''>(lead.etapa_planilha ?? '')
+  const [proximaEtapa, setProximaEtapa] = useState<EtapaPlanilha | ''>(lead.proxima_etapa ?? '')
+  const [statusLead, setStatusLead] = useState<StatusLead | ''>(lead.status_lead ?? '')
   const [loading, setLoading] = useState(false)
   const [deleteConfirm, setDeleteConfirm] = useState(false)
 
@@ -59,6 +84,9 @@ export function LeadDetailModal({
     setEmpreendimento(lead.empreendimento)
     setFonte(lead.fonte)
     setObservacoes(lead.observacoes ?? '')
+    setEtapaPlanilha(lead.etapa_planilha ?? '')
+    setProximaEtapa(lead.proxima_etapa ?? '')
+    setStatusLead(lead.status_lead ?? '')
     setEditing(false)
     setDeleteConfirm(false)
   }
@@ -80,6 +108,9 @@ export function LeadDetailModal({
       empreendimento: empreendimento.trim(),
       fonte,
       observacoes: observacoes.trim() || null,
+      etapa_planilha: etapaPlanilha || null,
+      proxima_etapa: proximaEtapa || null,
+      status_lead: statusLead || null,
       updated_at: new Date().toISOString(),
     }
     const { data, error } = await supabase
@@ -125,6 +156,8 @@ export function LeadDetailModal({
     })
   }
 
+  const statusColor = lead.status_lead ? STATUS_LEAD_COLORS[lead.status_lead] ?? 'text-slate-300' : 'text-slate-500'
+
   return (
     <Dialog open={open} onClose={handleClose} className="max-w-lg">
       <DialogHeader>
@@ -141,7 +174,7 @@ export function LeadDetailModal({
 
       <DialogBody>
         {editing ? (
-          /* Edit mode */
+          /* ── Modo Edição ── */
           <div className="space-y-3.5">
             <div className="space-y-1.5">
               <Label htmlFor="edit-nome">Nome</Label>
@@ -167,6 +200,45 @@ export function LeadDetailModal({
                 options={FONTE_OPTIONS}
               />
             </div>
+
+            {/* ── Campos da Planilha ── */}
+            <div className="rounded-xl border border-amber-500/20 bg-slate-900/60 p-3.5 space-y-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <ListChecks className="h-3.5 w-3.5" />
+                Pipeline de Vendas
+              </p>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="edit-etapa-planilha">Etapa Atual</Label>
+                <Select
+                  value={etapaPlanilha}
+                  onValueChange={(v) => setEtapaPlanilha(v as EtapaPlanilha)}
+                  options={ETAPA_PLANILHA_OPTIONS}
+                  placeholder="Selecione a etapa..."
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="edit-proxima-etapa">Próxima Etapa</Label>
+                <Select
+                  value={proximaEtapa}
+                  onValueChange={(v) => setProximaEtapa(v as EtapaPlanilha)}
+                  options={PROXIMA_ETAPA_OPTIONS}
+                  placeholder="Selecione a próxima etapa..."
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="edit-status-lead">Status</Label>
+                <Select
+                  value={statusLead}
+                  onValueChange={(v) => setStatusLead(v as StatusLead)}
+                  options={STATUS_LEAD_OPTIONS}
+                  placeholder="Selecione o status..."
+                />
+              </div>
+            </div>
+
             <div className="space-y-1.5">
               <Label htmlFor="edit-observacoes">Observações / Histórico de Atendimento</Label>
               <textarea
@@ -180,7 +252,7 @@ export function LeadDetailModal({
             </div>
           </div>
         ) : (
-          /* View mode */
+          /* ── Modo Visualização ── */
           <div className="space-y-3.5">
             <div>
               <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">Cliente</p>
@@ -204,14 +276,70 @@ export function LeadDetailModal({
                 <p className="text-sm font-semibold text-slate-200">{lead.empreendimento}</p>
               </div>
             </div>
+
+            {/* Etapa Kanban + Fonte */}
             <div className="flex items-center gap-3">
               <div className="flex-1 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
-                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Etapa Atual</p>
+                <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Etapa Kanban</p>
                 <p className="mt-0.5 text-sm font-semibold text-amber-300">{ETAPA_LABELS[lead.etapa]}</p>
               </div>
               <div className="flex-1 rounded-xl border border-slate-800/80 bg-slate-900/60 p-3">
                 <p className="text-[10px] uppercase tracking-wide font-medium text-slate-400">Origem / Fonte</p>
                 <p className="mt-0.5 text-sm font-semibold text-slate-200">{FONTE_LABELS[lead.fonte]}</p>
+              </div>
+            </div>
+
+            {/* ── Pipeline de Vendas (campos da planilha) ── */}
+            <div className="rounded-xl border border-amber-500/20 bg-slate-900/60 overflow-hidden">
+              <div className="px-3.5 py-2.5 border-b border-amber-500/15 flex items-center gap-1.5">
+                <ListChecks className="h-3.5 w-3.5 text-amber-400" />
+                <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400">Pipeline de Vendas</p>
+              </div>
+              <div className="grid grid-cols-3 divide-x divide-slate-800/60">
+                {/* Etapa Atual */}
+                <div className="px-3 py-3">
+                  <div className="flex items-center gap-1 mb-1">
+                    <ListChecks className="h-3 w-3 text-slate-500" />
+                    <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">Etapa</p>
+                  </div>
+                  {lead.etapa_planilha ? (
+                    <p className="text-xs font-semibold text-amber-300 leading-tight">
+                      {ETAPA_PLANILHA_LABELS[lead.etapa_planilha]}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-600 italic">—</p>
+                  )}
+                </div>
+
+                {/* Próxima Etapa */}
+                <div className="px-3 py-3">
+                  <div className="flex items-center gap-1 mb-1">
+                    <ArrowRight className="h-3 w-3 text-slate-500" />
+                    <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">Próx. Etapa</p>
+                  </div>
+                  {lead.proxima_etapa ? (
+                    <p className="text-xs font-semibold text-sky-300 leading-tight">
+                      {ETAPA_PLANILHA_LABELS[lead.proxima_etapa]}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-600 italic">—</p>
+                  )}
+                </div>
+
+                {/* Status */}
+                <div className="px-3 py-3">
+                  <div className="flex items-center gap-1 mb-1">
+                    <CircleDot className="h-3 w-3 text-slate-500" />
+                    <p className="text-[9px] uppercase tracking-wider font-bold text-slate-500">Status</p>
+                  </div>
+                  {lead.status_lead ? (
+                    <p className={`text-xs font-semibold leading-tight ${statusColor}`}>
+                      {STATUS_LEAD_LABELS[lead.status_lead]}
+                    </p>
+                  ) : (
+                    <p className="text-xs text-slate-600 italic">—</p>
+                  )}
+                </div>
               </div>
             </div>
 

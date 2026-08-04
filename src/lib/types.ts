@@ -6,6 +6,30 @@ export type EtapaLead =
   | 'venda_concretizada'
   | 'lead_descartado'
 
+export type EtapaPlanilha =
+  | 'lead_recebido'
+  | 'primeiro_contato'
+  | 'qualificacao'
+  | 'simulacao_enviada'
+  | 'documentacao_solicitada'
+  | 'analise_credito'
+  | 'credito_aprovado'
+  | 'visita_agendada'
+  | 'visita_realizada'
+  | 'reserva'
+  | 'proposta'
+  | 'assinatura'
+  | 'pos_venda'
+  | 'fechado'
+  | 'perdido'
+
+export type StatusLead =
+  | 'ativo'
+  | 'aguardando_cliente'
+  | 'em_analise'
+  | 'fechado'
+  | 'perdido'
+
 export type FonteLead = 'campanha_ativa' | 'repescagem'
 export type RoleUsuario = 'corretor' | 'gerente'
 
@@ -24,6 +48,9 @@ export interface Lead {
   empreendimento: string
   fonte: FonteLead
   etapa: EtapaLead
+  etapa_planilha: EtapaPlanilha | null
+  proxima_etapa: EtapaPlanilha | null
+  status_lead: StatusLead | null
   corretor_id: string
   observacoes: string | null
   created_at: string

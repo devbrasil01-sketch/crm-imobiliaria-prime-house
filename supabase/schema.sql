@@ -43,7 +43,11 @@ CREATE TABLE leads (
   empreendimento   text NOT NULL,
   fonte            fonte_lead NOT NULL,
   etapa            etapa_lead NOT NULL DEFAULT 'novo_lead',
+  etapa_planilha   text,
+  proxima_etapa    text,
+  status_lead      text DEFAULT 'ativo',
   corretor_id      uuid NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  observacoes      text,
   created_at       timestamp WITH TIME ZONE DEFAULT now(),
   updated_at       timestamp WITH TIME ZONE DEFAULT now()
 );
@@ -55,6 +59,8 @@ ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
 CREATE INDEX idx_leads_corretor_id ON leads(corretor_id);
 CREATE INDEX idx_leads_etapa ON leads(etapa);
 CREATE INDEX idx_leads_updated_at ON leads(updated_at DESC);
+CREATE INDEX idx_leads_status_lead ON leads(status_lead);
+
 
 -- ============================================================
 -- 4. HELPER FUNCTION: is_gerente()
