@@ -32,18 +32,20 @@ function Dialog({ open, onClose, children, className }: DialogProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/80 backdrop-blur-md animate-in fade-in-0"
+        className="absolute inset-0 bg-navy-950/70 backdrop-blur-md animate-in fade-in-0"
         onClick={onClose}
       />
       {/* Panel */}
       <div
         className={cn(
-          'relative z-10 w-full max-w-md bg-slate-950/90 rounded-2xl shadow-2xl border border-amber-500/20 backdrop-blur-2xl animate-in zoom-in-95 fade-in-0 duration-200 text-slate-100 overflow-hidden',
+          'glass-strong relative z-10 w-full max-w-md rounded-3xl zoom-in-95 text-slate-100 overflow-hidden',
           className
         )}
         role="dialog"
         aria-modal="true"
       >
+        {/* Gold hairline on top */}
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/70 to-transparent" />
         {children}
       </div>
     </div>
@@ -52,7 +54,7 @@ function Dialog({ open, onClose, children, className }: DialogProps) {
 
 function DialogHeader({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/40', className)}>
+    <div className={cn('flex items-center justify-between px-6 py-4 border-b border-white/[0.06]', className)}>
       {children}
     </div>
   )
@@ -60,7 +62,7 @@ function DialogHeader({ children, className }: { children: React.ReactNode; clas
 
 function DialogTitle({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={cn('text-lg font-bold text-slate-100 tracking-tight', className)}>{children}</h2>
+    <h2 className={cn('font-display text-lg font-bold text-white tracking-tight', className)}>{children}</h2>
   )
 }
 
@@ -72,7 +74,7 @@ function DialogBody({ children, className }: { children: React.ReactNode; classN
 
 function DialogFooter({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn('px-6 py-4 border-t border-slate-800/80 bg-slate-900/40 flex justify-end gap-2', className)}>
+    <div className={cn('px-6 py-4 border-t border-white/[0.06] bg-navy-950/30 flex justify-end gap-2', className)}>
       {children}
     </div>
   )
@@ -82,7 +84,7 @@ function DialogCloseButton({ onClose }: { onClose: () => void }) {
   return (
     <button
       onClick={onClose}
-      className="rounded-lg p-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+      className="rounded-xl p-2 text-slate-400 transition-all duration-300 hover:rotate-90 hover:bg-white/[0.06] hover:text-white cursor-pointer"
       aria-label="Fechar"
     >
       <X className="h-4 w-4" />

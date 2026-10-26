@@ -36,11 +36,11 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
       ref={setNodeRef}
       style={style}
       className={cn(
-        'group relative flex flex-col gap-2 rounded-xl border border-slate-800/90 bg-slate-900/80 p-3.5 shadow-md backdrop-blur-md transition-all duration-200 cursor-pointer select-none',
-        'hover:shadow-lg hover:border-amber-500/40 hover:bg-slate-900 hover:-translate-y-0.5',
-        isBeingDragged && 'opacity-40 rotate-1 shadow-2xl border-amber-500/50',
-        isOverlay && 'shadow-2xl rotate-2 opacity-95 ring-2 ring-amber-400 bg-slate-900 border-amber-400',
-        isReadonly && 'cursor-default hover:translate-y-0 hover:border-slate-800'
+        'group relative flex flex-col gap-2.5 rounded-2xl p-4 cursor-pointer select-none transition-all duration-300',
+        'glass-card !border-white/[0.08] hover:!border-gold-400/40 hover:shadow-xl hover:shadow-gold-500/10',
+        isBeingDragged && 'opacity-30 scale-95 shadow-2xl border-gold-400/50',
+        isOverlay && 'shadow-2xl rotate-2 opacity-95 ring-2 ring-gold-400 bg-navy-900 border-gold-400',
+        isReadonly && 'cursor-default hover:translate-y-0 hover:border-white/10'
       )}
       onClick={() => !isBeingDragged && onCardClick(lead)}
     >
@@ -49,7 +49,7 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
         <div
           {...attributes}
           {...listeners}
-          className="absolute right-2.5 top-2.5 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity active:cursor-grabbing text-slate-500 hover:text-amber-400 p-0.5 rounded"
+          className="absolute right-2.5 top-2.5 cursor-grab opacity-0 group-hover:opacity-100 transition-opacity active:cursor-grabbing text-slate-400 hover:text-gold-300 p-1 rounded-lg hover:bg-white/[0.06]"
           onClick={(e) => e.stopPropagation()}
           aria-label="Arrastar lead"
         >
@@ -58,32 +58,38 @@ export function LeadCard({ lead, isReadonly, onCardClick, isDragging: isOverlay 
       )}
 
       {/* Lead name */}
-      <p className="pr-5 text-sm font-bold text-slate-100 leading-snug tracking-tight">
+      <p className="pr-6 font-display text-sm font-bold text-white leading-snug tracking-tight">
         {lead.nome}
       </p>
 
-      {/* Phone */}
-      <div className="flex items-center gap-1.5 text-xs text-slate-400">
-        <Phone className="h-3 w-3 shrink-0 text-amber-400/80" />
-        <span className="font-medium">{lead.telefone}</span>
-      </div>
+      {/* Details */}
+      <div className="space-y-1.5">
+        {/* Phone */}
+        <div className="flex items-center gap-2 text-xs text-slate-300">
+          <Phone className="h-3.5 w-3.5 shrink-0 text-gold-400" />
+          <span className="font-medium">{lead.telefone}</span>
+        </div>
 
-      {/* Empreendimento */}
-      <div className="flex items-center gap-1.5 text-xs text-slate-400">
-        <Building className="h-3 w-3 shrink-0 text-amber-400/80" />
-        <span className="truncate font-medium text-slate-300">{lead.empreendimento}</span>
+        {/* Empreendimento */}
+        <div className="flex items-center gap-2 text-xs text-slate-300">
+          <Building className="h-3.5 w-3.5 shrink-0 text-gold-400" />
+          <span className="truncate font-medium text-slate-200">{lead.empreendimento}</span>
+        </div>
       </div>
 
       {/* Footer: fonte badge + nota indicator */}
-      <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 mt-0.5">
+      <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] mt-0.5">
         <Badge
           variant={lead.fonte === 'campanha_ativa' ? 'gold' : 'orange'}
-          className="text-[10px] px-2 py-0.5"
+          className="text-[10px] px-2.5 py-0.5"
         >
           {FONTE_LABELS[lead.fonte]}
         </Badge>
         {lead.observacoes && (
-          <span title={lead.observacoes} className="flex items-center gap-1 text-[10px] text-amber-400/90 font-medium bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
+          <span
+            title={lead.observacoes}
+            className="flex items-center gap-1 text-[10px] text-gold-300 font-medium bg-gold-400/10 px-2 py-0.5 rounded-full border border-gold-400/20"
+          >
             <FileText className="h-3 w-3" />
             <span>Nota</span>
           </span>

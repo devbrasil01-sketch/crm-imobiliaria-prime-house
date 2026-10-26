@@ -135,7 +135,7 @@ export function KanbanBoard({
   )
 
   const board = (
-    <div className="kanban-scroll flex h-full gap-3 p-4 pb-6">
+    <div className="kanban-scroll flex h-full gap-4 p-3.5 sm:p-4 pb-6">
       {KANBAN_COLUMNS.map((column) => (
         <KanbanColumn
           key={column.id}

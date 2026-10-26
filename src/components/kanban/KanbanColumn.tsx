@@ -22,24 +22,24 @@ export function KanbanColumn({
   const { setNodeRef, isOver } = useDroppable({ id: column.id })
 
   return (
-    <div className="flex w-[270px] shrink-0 flex-col rounded-2xl border border-slate-800/80 bg-slate-950/60 backdrop-blur-xl shadow-xl shadow-black/40 overflow-hidden">
+    <div className="glass flex w-[280px] shrink-0 flex-col rounded-2xl !border-white/[0.08] shadow-2xl shadow-black/60 overflow-hidden transition-all duration-300">
       {/* Column header */}
       <div
         className={cn(
-          'flex items-center justify-between px-3.5 py-3 font-semibold text-xs border-b',
+          'flex items-center justify-between px-4 py-3 font-semibold text-xs border-b backdrop-blur-md',
           column.headerColor
         )}
       >
         <div className="flex items-center gap-2">
-          <span className="text-base leading-none">{column.emoji}</span>
-          <span className="font-bold tracking-tight text-slate-100">{column.label}</span>
+          <span className="text-base leading-none drop-shadow-sm">{column.emoji}</span>
+          <span className="font-display font-bold tracking-tight text-white">{column.label}</span>
         </div>
         <div
           className={cn(
-            'flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold border',
+            'flex h-5 min-w-[22px] items-center justify-center rounded-full px-2 text-[10px] font-bold border transition-colors',
             leads.length > 0
-              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-              : 'bg-slate-800/60 text-slate-400 border-slate-700/40'
+              ? 'bg-gold-400/20 text-gold-200 border-gold-400/40 shadow-sm shadow-gold-400/10'
+              : 'bg-white/5 text-slate-400 border-white/10'
           )}
         >
           {leads.length}
@@ -50,14 +50,14 @@ export function KanbanColumn({
       <div
         ref={setNodeRef}
         className={cn(
-          'column-scroll flex flex-1 flex-col gap-2.5 overflow-y-auto p-2.5 min-h-[160px] transition-all duration-200',
+          'column-scroll flex flex-1 flex-col gap-3 overflow-y-auto p-3 min-h-[180px] transition-all duration-300',
           isOver && !isReadonly ? 'drag-over' : column.color
         )}
       >
         {leads.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-10 opacity-40">
-            <div className="text-2xl">{column.emoji}</div>
-            <p className="text-center text-xs text-slate-400 font-medium">Nenhum lead nesta etapa</p>
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 py-12 opacity-30 select-none">
+            <div className="text-3xl filter grayscale">{column.emoji}</div>
+            <p className="text-center text-xs text-slate-300 font-medium">Nenhum lead nesta etapa</p>
           </div>
         ) : (
           leads.map((lead) => (

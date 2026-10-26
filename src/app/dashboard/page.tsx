@@ -6,8 +6,8 @@ import { DashboardClient } from '@/components/dashboard/DashboardClient'
 import type { Lead, Profile } from '@/lib/types'
 
 export const metadata = {
-  title: 'Dashboard — CRM Imobiliária',
-  description: 'Gerencie seus leads no board Kanban.',
+  title: 'Dashboard — Laysa e Reis Imóveis',
+  description: 'Gerencie seus leads no board Kanban da Laysa e Reis Imóveis.',
 }
 
 export default async function DashboardPage() {

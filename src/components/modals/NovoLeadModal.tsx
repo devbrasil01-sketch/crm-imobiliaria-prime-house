@@ -87,14 +87,14 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
   return (
     <Dialog open={open} onClose={handleClose} className="max-w-lg">
       <DialogHeader>
-        <DialogTitle className="flex items-center gap-2 text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-amber-400" />
+        <DialogTitle className="flex items-center gap-2 text-white">
+          <span className="h-2 w-2 rounded-full bg-gold-400" />
           Novo Lead
         </DialogTitle>
         <DialogCloseButton onClose={handleClose} />
       </DialogHeader>
       <form onSubmit={handleSubmit}>
-        <DialogBody className="space-y-3.5">
+        <DialogBody className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="lead-nome">Nome do Cliente *</Label>
             <Input
@@ -120,7 +120,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
             <Label htmlFor="lead-empreendimento">Empreendimento *</Label>
             <Input
               id="lead-empreendimento"
-              placeholder="Ex: Prime Residence, Uni, etc."
+              placeholder="Ex: Reserva Real, Edifício Jardins, etc."
               value={empreendimento}
               onChange={(e) => setEmpreendimento(e.target.value)}
               required
@@ -143,7 +143,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
               onChange={(e) => setObservacoes(e.target.value)}
               placeholder="Resumo do primeiro atendimento, preferências do imóvel, etc."
               rows={3}
-              className="w-full rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/80 resize-none transition-all"
+              className="w-full rounded-xl border border-white/10 bg-navy-950/50 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-300 hover:border-white/20 focus:outline-none focus:border-gold-400/70 focus:bg-navy-900/60 focus:ring-4 focus:ring-gold-400/15 resize-none"
             />
           </div>
         </DialogBody>
@@ -154,7 +154,7 @@ export function NovoLeadModal({ open, onClose, profile, onLeadCreated }: NovoLea
           <Button type="submit" variant="gold" disabled={loading} id="btn-salvar-lead">
             {loading ? (
               <span className="flex items-center gap-2">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-navy-900 border-t-transparent" />
                 Salvando...
               </span>
             ) : (
